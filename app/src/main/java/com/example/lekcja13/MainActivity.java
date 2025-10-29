@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.Switch;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -16,9 +17,9 @@ import androidx.core.view.WindowInsetsCompat;
 public class MainActivity extends AppCompatActivity {
 
     private static final String PREFS_NAME = "MyPrefsFile";
-    private static final String DATA_KEY = "UserInputData";
+    private static final String SWITCH_KEY = "UserInputSwitch";
 
-    private EditText edit;
+    private Switch switch1;
     private Button buttonSave;
     private Button buttonLoad;
 
@@ -27,41 +28,30 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        edit = findViewById(R.id.edit);
-        buttonSave = findViewById(R.id.buttonSave);
-        buttonLoad = findViewById(R.id.buttonLoad);
+        switch1 = findViewById(R.id.switch1);
 
-        buttonSave.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                // 1. Uzyskaj dostęp do SharedPreferences i jego Editora
+        SharedPreferences prefs = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
+
+        boolean savedSwitch = prefs.getBoolean(SWITCH_KEY, false);
+
+        switch1.setChecked(savedSwitch);
+
+        Toast.makeText(MainActivity.this, "Dane wczytane!", Toast.LENGTH_SHORT).show();
+
+
+    }
+    @Override
+    protected void onStop(){
+        super.onStop();
+        switch1 = findViewById(R.id.switch1);
                 SharedPreferences.Editor editor = getSharedPreferences(PREFS_NAME, MODE_PRIVATE).edit();
 
-                // 2. Włóż dane do Editora
-                editor.putString(DATA_KEY, edit.getText().toString());
+                editor.putBoolean(SWITCH_KEY, switch1.isChecked());
 
-                // 3. Zapisz zmiany
                 editor.apply();
 
                 Toast.makeText(MainActivity.this, "Dane zapisane!", Toast.LENGTH_SHORT).show();
-            }
-        });
 
-        // --- Logika odczytu ---
-        buttonLoad.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                // 1. Uzyskaj dostęp do SharedPreferences
-                SharedPreferences prefs = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
 
-                // 2. Odczytaj dane, podając klucz i wartość domyślną
-                String savedData = prefs.getString(DATA_KEY, "Brak zapisanych danych.");
-
-                // 3. Ustaw odczytane dane w EditText
-                edit.setText(savedData);
-
-                Toast.makeText(MainActivity.this, "Dane wczytane!", Toast.LENGTH_SHORT).show();
-            }
-        });
     }
 }

@@ -5,9 +5,9 @@
     android:layout_height="match_parent"
     android:orientation="vertical">
 
-    <EditText
-        android:id="@+id/edit"
-        android:layout_width="250dp"
+    <Switch
+        android:id="@+id/switch1"
+        android:layout_width="234dp"
         android:layout_height="wrap_content"/>
 
     <Button
